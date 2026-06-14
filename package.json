@@ -1,5 +1,5 @@
 {
-  "name": "freeframe",
+  "name": "thinkclip",
   "private": true,
   "workspaces": [
     "apps/*",

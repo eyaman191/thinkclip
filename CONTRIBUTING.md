@@ -1,4 +1,4 @@
-# Contributing to FreeFrame
+# Contributing to ThinkClip
 
 Thanks for your interest in contributing! See the full guide:
 
@@ -9,8 +9,8 @@ Thanks for your interest in contributing! See the full guide:
 ## Quick Start
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/freeframe.git
-cd freeframe
+git clone https://github.com/YOUR_USERNAME/thinkclip.git
+cd thinkclip
 cp .env.example .env
 docker compose -f docker-compose.dev.yml up --build
 # Open http://localhost:3000
@@ -25,8 +25,8 @@ docker compose -f docker-compose.dev.yml up --build
 
 ## Reporting Issues
 
-- **Bugs**: Use the [bug report template](https://github.com/Techiebutler/freeframe/issues/new?template=bug_report.yml)
-- **Features**: Use the [feature request template](https://github.com/Techiebutler/freeframe/issues/new?template=feature_request.yml)
+- **Bugs**: Use the [bug report template](https://github.com/Techiebutler/thinkclip/issues/new?template=bug_report.yml)
+- **Features**: Use the [feature request template](https://github.com/Techiebutler/thinkclip/issues/new?template=feature_request.yml)
 - **Security**: See [SECURITY.md](SECURITY.md)
 
 ## License

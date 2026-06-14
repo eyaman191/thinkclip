@@ -1,4 +1,4 @@
-# Contributing to FreeFrame
+# Contributing to ThinkClip
 
 Thanks for your interest in contributing! This guide will help you get set up for development.
 
@@ -17,8 +17,8 @@ Thanks for your interest in contributing! This guide will help you get set up fo
 
 ```bash
 # 1. Fork the repository on GitHub, then clone your fork
-git clone https://github.com/YOUR_USERNAME/freeframe.git
-cd freeframe
+git clone https://github.com/YOUR_USERNAME/thinkclip.git
+cd thinkclip
 
 # 2. Copy the example environment file
 cp .env.example .env
@@ -26,7 +26,7 @@ cp .env.example .env
 # 3. Start the development environment
 docker compose -f docker-compose.dev.yml up --build
 
-# 4. Open FreeFrame
+# 4. Open ThinkClip
 open http://localhost:3000
 ```
 
@@ -47,7 +47,7 @@ All services start automatically: PostgreSQL, Redis, MinIO (S3), API, Celery wor
 ## Project Structure
 
 ```
-freeframe/
+thinkclip/
 ├── apps/
 │   ├── api/                # FastAPI backend
 │   │   ├── main.py         # App entry point
@@ -173,5 +173,5 @@ For feature requests, describe the use case and why it would be valuable.
 
 ## Need Help?
 
-- Check existing [issues](https://github.com/Techiebutler/freeframe/issues) for similar questions
+- Check existing [issues](https://github.com/Techiebutler/thinkclip/issues) for similar questions
 - Open a new issue with the "question" label

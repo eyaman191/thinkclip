@@ -1,6 +1,6 @@
 # Production Deployment Guide
 
-This guide covers deploying FreeFrame to a production server using Docker Compose.
+This guide covers deploying ThinkClip to a production server using Docker Compose.
 
 ---
 
@@ -23,7 +23,7 @@ This guide covers deploying FreeFrame to a production server using Docker Compos
 
 ## Deployment Options
 
-FreeFrame runs anywhere Docker is available. Here are common hosting options:
+ThinkClip runs anywhere Docker is available. Here are common hosting options:
 
 ### VPS / Cloud VM (Simplest)
 
@@ -54,7 +54,7 @@ For teams that want managed databases and less maintenance. Use external Postgre
 
 ### Bare Metal / On-Premise
 
-FreeFrame is fully self-contained. Install Docker on any Linux server (Ubuntu 22.04+ recommended) and follow the Quick Setup. Ideal for organizations that require media to stay on their own hardware.
+ThinkClip is fully self-contained. Install Docker on any Linux server (Ubuntu 22.04+ recommended) and follow the Quick Setup. Ideal for organizations that require media to stay on their own hardware.
 
 ---
 
@@ -69,8 +69,8 @@ FreeFrame is fully self-contained. Install Docker on any Linux server (Ubuntu 22
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/Techiebutler/freeframe.git
-cd freeframe
+git clone https://github.com/Techiebutler/thinkclip.git
+cd thinkclip
 
 # 2. Create your production environment file
 cp .env.example .env.prod
@@ -86,13 +86,13 @@ docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --build
 docker compose --env-file .env.prod -f docker-compose.prod.yml ps
 ```
 
-FreeFrame is now running on **port 80**. The first user to sign up becomes the super admin via the setup wizard.
+ThinkClip is now running on **port 80**. The first user to sign up becomes the super admin via the setup wizard.
 
 ---
 
 ## SSL / TLS Setup
 
-FreeFrame uses **Traefik** as its reverse proxy, which can automatically provision and renew **Let's Encrypt** SSL certificates with zero manual setup.
+ThinkClip uses **Traefik** as its reverse proxy, which can automatically provision and renew **Let's Encrypt** SSL certificates with zero manual setup.
 
 ### Enabling SSL
 
@@ -119,16 +119,16 @@ That's it. Traefik will:
 
 ### Without SSL (HTTP only)
 
-If you don't set `DOMAIN` and `ACME_EMAIL`, FreeFrame runs on **HTTP port 80** only. This is fine for:
+If you don't set `DOMAIN` and `ACME_EMAIL`, ThinkClip runs on **HTTP port 80** only. This is fine for:
 - Local testing of the production build
 - Running behind an external reverse proxy that handles SSL
 
 ### Behind an External Reverse Proxy (Cloudflare, Caddy, etc.)
 
-If FreeFrame sits behind another proxy that already handles SSL:
+If ThinkClip sits behind another proxy that already handles SSL:
 
 1. Don't set `DOMAIN` / `ACME_EMAIL` — let Traefik run in HTTP mode
-2. Point your external proxy to FreeFrame's port 80
+2. Point your external proxy to ThinkClip's port 80
 3. Ensure the proxy forwards these headers: `X-Real-IP`, `X-Forwarded-For`, `X-Forwarded-Proto`
 4. For **Cloudflare**: set SSL mode to "Full"
 5. Set `FRONTEND_URL` in `.env.prod` to your `https://` URL
@@ -137,7 +137,7 @@ If FreeFrame sits behind another proxy that already handles SSL:
 
 ## Bring Your Own Infrastructure
 
-FreeFrame's Docker Compose includes PostgreSQL and Redis by default, but you can use external managed services instead.
+ThinkClip's Docker Compose includes PostgreSQL and Redis by default, but you can use external managed services instead.
 
 ### External Database (PostgreSQL)
 
@@ -147,7 +147,7 @@ Works with: **AWS RDS, Google Cloud SQL, Supabase, Neon, DigitalOcean Managed DB
 2. Remove `postgres` from the `depends_on` of the `api` and `worker` services
 3. In `.env.prod`, set `DATABASE_URL` to your external database:
    ```
-   DATABASE_URL=postgresql://user:password@your-db-host:5432/freeframe
+   DATABASE_URL=postgresql://user:password@your-db-host:5432/thinkclip
    ```
 4. Run migrations once manually on first deploy:
    ```bash
@@ -188,7 +188,7 @@ For **non-AWS providers**, also set the endpoint:
 | DigitalOcean Spaces | `https://<region>.digitaloceanspaces.com` |
 | MinIO (self-hosted) | `http://your-minio-host:9000` |
 
-Make sure your bucket has CORS configured to allow requests from your FreeFrame domain.
+Make sure your bucket has CORS configured to allow requests from your ThinkClip domain.
 
 ### External SMTP
 
@@ -200,7 +200,7 @@ Configure in `.env.prod`:
 ```
 MAIL_PROVIDER=smtp
 MAIL_FROM_ADDRESS=noreply@your-domain.com
-MAIL_FROM_NAME=FreeFrame
+MAIL_FROM_NAME=ThinkClip
 SMTP_HOST=smtp.mailgun.org
 SMTP_PORT=587
 SMTP_USER=your-smtp-user
@@ -212,7 +212,7 @@ SMTP_USE_TLS=true
 ```
 MAIL_PROVIDER=ses
 MAIL_FROM_ADDRESS=noreply@your-domain.com
-MAIL_FROM_NAME=FreeFrame
+MAIL_FROM_NAME=ThinkClip
 AWS_MAIL_ACCESS_KEY_ID=YOUR_KEY
 AWS_MAIL_SECRET_ACCESS_KEY=YOUR_SECRET
 AWS_MAIL_REGION=us-east-1
@@ -232,7 +232,7 @@ All environment variables are documented in [`.env.example`](../.env.example). K
 | `S3_BUCKET` | S3 bucket name | (required) |
 | `S3_ENDPOINT` | Custom S3 endpoint (non-AWS) | (empty = AWS) |
 | `JWT_SECRET` | Auth token signing key | (required, generate with `openssl rand -hex 64`) |
-| `FRONTEND_URL` | Your FreeFrame URL (with https://) | (required) |
+| `FRONTEND_URL` | Your ThinkClip URL (with https://) | (required) |
 | `DOMAIN` | Your domain for auto SSL | (optional) |
 | `ACME_EMAIL` | Email for Let's Encrypt notifications | (optional) |
 | `MAIL_PROVIDER` | `smtp` or `ses` | `smtp` |
@@ -301,7 +301,7 @@ docker compose --env-file .env.prod -f docker-compose.prod.yml logs --tail 100 a
 | Memory | `free -m` | Swap in use |
 | API response | `curl -s localhost/health` | Non-200 response |
 | Worker queue | `docker compose exec api celery -A tasks.celery_app inspect active` | Growing backlog |
-| Database connections | `docker compose exec postgres psql -U freeframe -c "SELECT count(*) FROM pg_stat_activity;"` | > 80% of max |
+| Database connections | `docker compose exec postgres psql -U thinkclip -c "SELECT count(*) FROM pg_stat_activity;"` | > 80% of max |
 
 ---
 
@@ -312,12 +312,12 @@ docker compose --env-file .env.prod -f docker-compose.prod.yml logs --tail 100 a
 ```bash
 # One-time backup
 docker compose --env-file .env.prod -f docker-compose.prod.yml exec postgres \
-  pg_dump -U freeframe freeframe | gzip > backup_$(date +%Y%m%d_%H%M%S).sql.gz
+  pg_dump -U thinkclip thinkclip | gzip > backup_$(date +%Y%m%d_%H%M%S).sql.gz
 
 # Restore from backup
 gunzip -c backup_20260403_120000.sql.gz | \
   docker compose --env-file .env.prod -f docker-compose.prod.yml exec -T postgres \
-  psql -U freeframe freeframe
+  psql -U thinkclip thinkclip
 ```
 
 ### Automated Daily Backups
@@ -329,7 +329,7 @@ Add a cron job on your server:
 crontab -e
 
 # Add this line (runs daily at 2 AM, keeps 30 days)
-0 2 * * * cd /path/to/freeframe && docker compose --env-file .env.prod -f docker-compose.prod.yml exec -T postgres pg_dump -U freeframe freeframe | gzip > /path/to/backups/freeframe_$(date +\%Y\%m\%d).sql.gz && find /path/to/backups -name "freeframe_*.sql.gz" -mtime +30 -delete
+0 2 * * * cd /path/to/thinkclip && docker compose --env-file .env.prod -f docker-compose.prod.yml exec -T postgres pg_dump -U thinkclip thinkclip | gzip > /path/to/backups/thinkclip_$(date +\%Y\%m\%d).sql.gz && find /path/to/backups -name "thinkclip_*.sql.gz" -mtime +30 -delete
 ```
 
 ### S3 Media Backup
@@ -354,7 +354,7 @@ Your media files are already in S3. For redundancy:
 ## Updating
 
 ```bash
-cd freeframe
+cd thinkclip
 git pull origin main
 docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --build
 ```

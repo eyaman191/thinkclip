@@ -2,15 +2,15 @@ services:
   postgres:
     image: postgres:15-alpine
     environment:
-      POSTGRES_USER: freeframe
-      POSTGRES_PASSWORD: freeframe
-      POSTGRES_DB: freeframe
+      POSTGRES_USER: thinkclip
+      POSTGRES_PASSWORD: thinkclip
+      POSTGRES_DB: thinkclip
     ports:
       - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U freeframe"]
+      test: ["CMD-SHELL", "pg_isready -U thinkclip"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -56,8 +56,8 @@ services:
     entrypoint: >
       /bin/sh -c "
       mc alias set local http://minio:9000 minioadmin minioadmin;
-      mc mb --ignore-existing local/freeframe;
-      mc anonymous set download local/freeframe;
+      mc mb --ignore-existing local/thinkclip;
+      mc anonymous set download local/thinkclip;
       exit 0;
       "
 
@@ -70,14 +70,14 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql://freeframe:freeframe@postgres:5432/freeframe
+      DATABASE_URL: postgresql://thinkclip:thinkclip@postgres:5432/thinkclip
       REDIS_URL: redis://redis:6379/0
       # Storage: "minio" for local MinIO (dev), "s3" for AWS S3 (prod)
       S3_STORAGE: minio
       S3_ACCESS_KEY: minioadmin
       S3_SECRET_KEY: minioadmin
       S3_ENDPOINT: http://minio:9000
-      S3_BUCKET: freeframe
+      S3_BUCKET: thinkclip
       S3_REGION: us-east-1
       S3_PUBLIC_ENDPOINT: http://localhost:9000
     depends_on:
@@ -100,13 +100,13 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql://freeframe:freeframe@postgres:5432/freeframe
+      DATABASE_URL: postgresql://thinkclip:thinkclip@postgres:5432/thinkclip
       REDIS_URL: redis://redis:6379/0
       S3_STORAGE: minio
       S3_ACCESS_KEY: minioadmin
       S3_SECRET_KEY: minioadmin
       S3_ENDPOINT: http://minio:9000
-      S3_BUCKET: freeframe
+      S3_BUCKET: thinkclip
       S3_REGION: us-east-1
     depends_on:
       postgres:
@@ -127,13 +127,13 @@ services:
     env_file:
       - .env
     environment:
-      DATABASE_URL: postgresql://freeframe:freeframe@postgres:5432/freeframe
+      DATABASE_URL: postgresql://thinkclip:thinkclip@postgres:5432/thinkclip
       REDIS_URL: redis://redis:6379/0
       S3_STORAGE: minio
       S3_ACCESS_KEY: minioadmin
       S3_SECRET_KEY: minioadmin
       S3_ENDPOINT: http://minio:9000
-      S3_BUCKET: freeframe
+      S3_BUCKET: thinkclip
       S3_REGION: us-east-1
     depends_on:
       redis:
